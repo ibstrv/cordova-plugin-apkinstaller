@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin id="cordova-plugin-apkinstaller" version="1.0.1" xmlns="http://apache.org/cordova/ns/plugins/1.0"
+        xmlns:android="http://schemas.android.com/apk/res/android">
+  <name>ApkInstaller</name>
+
+  <js-module src="www/installer.js" name="installer">
+    <clobbers target="cordova.plugins.apkinstaller" />
+  </js-module>
+
+  <platform name="android">
+    <config-file target="res/xml/config.xml" parent="/*">
+      <feature name="ApkInstaller">
+        <param name="android-package" value="com.bstrv.apkinstaller.ApkInstaller" />
+      </feature>
+    </config-file>
+
+    <config-file target="AndroidManifest.xml" parent="/*">
+      <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    </config-file>
+
+    <source-file src="src/android/ApkInstaller.java" target-dir="src/com/bstrv/apkinstaller" />
+      <config-file target="AndroidManifest.xml" parent="/manifest/application">
+      <provider
+        android:name="androidx.core.content.FileProvider"
+        android:authorities="$PACKAGE_NAME.cdv.core.file.provider"
+        android:exported="false"
+        android:grantUriPermissions="true">
+        <meta-data
+          android:name="android.support.FILE_PROVIDER_PATHS"
+          android:resource="@xml/cdv_core_file_provider_paths" />
+      </provider>
+    </config-file>
+    <resource-file src="res/xml/cdv_core_file_provider_paths.xml" target="res/xml/cdv_core_file_provider_paths.xml" />
+</platform>
+</plugin>

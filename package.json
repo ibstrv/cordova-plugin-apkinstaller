@@ -1,0 +1,24 @@
+{
+  "name": "cordova-plugin-apkinstaller",
+  "version": "1.0.1",
+  "description": "Install APKs via FileProvider on Android 7-15. Includes checks for unknown sources.",
+  "cordova": {
+    "id": "cordova-plugin-apkinstaller",
+    "platforms": [
+      "android"
+    ]
+  },
+  "keywords": [
+    "cordova",
+    "apk",
+    "installer",
+    "android",
+    "update"
+  ],
+  "author": "bstrv",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourname/cordova-plugin-apkinstaller"
+  }
+}
